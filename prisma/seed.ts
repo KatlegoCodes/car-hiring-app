@@ -3,6 +3,10 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
+console.log(
+  "Database URL:",
+  process.env.DATABASE_URL?.replace(/:[^:@/]+@/, ":****@"),
+);
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL!,
 });
