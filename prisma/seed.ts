@@ -119,7 +119,7 @@ const cars = [
     fuelType: "petrol",
     pricePerDay: 35.0,
     imageUrl:
-      "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800",
+      "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     location: "Durban",
     description:
       "Affordable, easy-to-drive hatchback, great for first-time renters.",
