@@ -38,7 +38,7 @@ const cars = [
     fuelType: "hybrid",
     pricePerDay: 75.0,
     imageUrl:
-      "https://images.unsplash.com/photo-1568844293986-8d32689f3e9c?w=800",
+      "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=800",
     location: "Pretoria",
     description:
       "Spacious hybrid SUV, great for family trips and light off-road use.",
@@ -105,7 +105,7 @@ const cars = [
     fuelType: "petrol",
     pricePerDay: 100.0,
     imageUrl:
-      "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=800",
+      "https://images.unsplash.com/photo-1615228939096-9ead6c74008e?q=80&w=415&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     location: "Cape Town",
     description:
       "Compact luxury hatchback with premium interior and tech features.",
