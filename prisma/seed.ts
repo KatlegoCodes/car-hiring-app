@@ -77,7 +77,7 @@ const cars = [
     fuelType: "petrol",
     pricePerDay: 40.0,
     imageUrl:
-      "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800",
+      "https://images.unsplash.com/photo-1578659258511-4a4e7dee7344?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     location: "Cape Town",
     description:
       "Compact and economical, a solid choice for budget-conscious renters.",
@@ -91,7 +91,7 @@ const cars = [
     fuelType: "diesel",
     pricePerDay: 85.0,
     imageUrl:
-      "https://images.unsplash.com/photo-1571127236794-81c0bbfe1ce3?w=800",
+      "https://images.unsplash.com/photo-1778263726438-fc328b33c884?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     location: "Pretoria",
     description:
       "Rugged double-cab bakkie, built for road trips and rough terrain.",
@@ -132,7 +132,8 @@ const cars = [
     transmission: "automatic",
     fuelType: "petrol",
     pricePerDay: 150.0,
-    imageUrl: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800",
+    imageUrl:
+      "https://images.unsplash.com/photo-1653227158553-ddaa680cdd65?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     location: "Johannesburg",
     description:
       "Full-size luxury SUV with seating for 7, ideal for larger groups.",
@@ -146,7 +147,7 @@ const cars = [
     fuelType: "electric",
     pricePerDay: 90.0,
     imageUrl:
-      "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800",
+      "https://images.unsplash.com/photo-1551817280-6d59c77ce1b8?q=80&w=1551&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     location: "Cape Town",
     description: "Practical electric hatchback, affordable and easy to charge.",
   },
@@ -156,10 +157,18 @@ const main = async () => {
   console.log("Seeding database...");
 
   for (const car of cars) {
-    await prisma.car.create({ data: car });
+    const existing = await prisma.car.findFirst({
+      where: { brand: car.brand, name: car.name },
+    });
+
+    if (existing) {
+      await prisma.car.update({ where: { id: existing.id }, data: car });
+    } else {
+      await prisma.car.create({ data: car });
+    }
   }
 
-  console.log(`Seeded ${cars.length} cars.`);
+  console.log(`Synced ${cars.length} cars.`);
 };
 
 main()
